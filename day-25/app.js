@@ -1,20 +1,5 @@
-// let num = "6777133339"
-
-// let numArr = num.split("")
-// let arr = new Array(10).fill(0)
-
-// for(let i = 0; i < arr.length; i++){
-//     let ascii = numArr[i].charCodeAt()
-//     arr[ascii - 48] = arr[ascii - 48] + 1
-
-//     if(arr[ascii - 48] == 3){
-//         console.log(ascii-48)
-//         break
-//     }
-// }
-
 /**
- * CHECK IF ALL A's appears before B's
+ *Q. CHECK IF ALL A's appears before B's
  */
 // let s = "aaaaabbbbb"
 // let arr = s.split("")
@@ -43,7 +28,7 @@
 // }
 
 /**
- * PERCENTAGE OF LETTER IN STRING
+ *Q. PERCENTAGE OF LETTER IN STRING
  */
 // let s = "mississippi"
 // let letter = "s"
@@ -63,7 +48,7 @@
 // console.log(Math.floor(percentage))
 
 /**
- *
+ *Q. COUNT THE NUMBER OF ASTERISKS IN A STRING
  */
 // let s = "yo|uar|e**|b|e***au|tifu|l"
 // let s = "iamprogrammer"
@@ -78,9 +63,8 @@
 // }
 // console.log(count);
 
-
 /**
- * STRONG PASSWORD CHECKER
+ *Q. STRONG PASSWORD CHECKER
  */
 // let password = "Aa1!aa1!"
 
@@ -119,3 +103,188 @@
 // }
 
 // console.log(hasUpper && hasLower && hasDigit && hasSpecial && hasNoRepeat)
+
+/**
+ *Q. GREATEST ENGLISH LETTER IN UPPER AND LOWER CASE
+ */
+// let s = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ";
+
+// let arr = s.split("");
+// let largest = 0;
+// let lIndex = 0;
+
+// for (let i = 0; i < arr.length; i++) {
+//   let ascii = arr[i].charCodeAt();
+//   if (largest < ascii && ascii <= 90 && ascii >= 65) {
+//     largest = ascii;
+//     lIndex = i;
+//   }
+// }
+// console.log(arr[lIndex]);
+
+/**
+ *Q. REVERSE PREFIX OF A WORD
+ */
+// let word = "abcdefd"
+// let ch = "d"
+
+// let ans = ""
+// let arr = word.split("")
+// let index = -1
+
+// for(let i = 0; i < arr.length; i++){
+//     if(arr[i] == ch){
+//         index = i
+//         break;
+//     }
+// }
+// for(let i = index; i >=0 ; i--){
+//     ans += arr[i]
+// }
+// ans += (word.slice(index+1, arr.length))
+// console.log(ans)
+
+/**
+ *Q. CHECK IF NUMBERS ARE ASCENDING IN A SENTENCE
+ */
+// let s = "0 box has 3 blue 4 red 6 green and 12 yellow marbles"
+
+// let arr = s.split(" ")
+// let smallNum = -1
+// let check = true
+
+// for(let i = 0; i < arr.length; i++){
+//     let ascii = arr[i].charCodeAt()
+
+//     if(ascii >= 48 && ascii <=57){
+//         let num = Number(arr[i])
+//         if(num > smallNum){
+//             smallNum = num
+//         }else{
+//             check = false
+//             break;
+//         }
+//     }
+// }
+// console.log(check)
+
+/**
+ *Q. FIND RESULTANT ARRAY AFTER REMOVING ANAGRAMS
+ */
+// let words = ["abba", "baba", "bbaa", "cd", "cd"];
+
+// let arr2 = [];
+// let ans = [];
+
+// for (let i = 0; i < words.length; i++) {
+//     let arr1 = new Array(26).fill(0);
+//     let split = words[i].split("");
+
+//     // Calculate frequency
+//     for (let j = 0; j < split.length; j++) {
+//         let ascii = split[j].charCodeAt();
+//         arr1[ascii - 97]++;
+//     }
+
+//     let isSame = true
+
+//     // Compare frequency arrays
+//     if (arr2.length !== 0) {
+//         for (let j = 0; j < 26; j++) {
+//             if (arr1[j] !== arr2[j]) {
+//                 isSame = false;
+//                 break;
+//             }
+//         }
+//     } else {
+//         isSame = false;
+//     }
+
+//     // Retain only non-anagram words
+//     if (!isSame) {
+//         ans.push(words[i]);
+//         arr2 = [...arr1];
+//     }
+// }
+
+// console.log(ans);
+
+/**
+ * LARGEST 3 SUM DIGIT NUMBER IN STRING
+ */
+// let num = "6777133339"
+
+// let numArr = num.split("")
+// let arr = new Array(10).fill(0)
+// let ans = -1
+
+// for(let i = 0; i < arr.length; i++){
+//     let ascii = numArr[i].charCodeAt()
+//     arr[ascii - 48] = arr[ascii - 48] + 1
+
+//     if(arr[ascii - 48] == 3){
+//         ans = (ascii-48)
+//         break
+//     }
+// }
+// let i =3
+// while(i > 0){
+//     process.stdout.write(ans.toString())
+//     i--
+// }
+
+/**
+ * CALCULATE DIGIT SUM OF A STRING
+ */
+// let s = "9999999999999999"; // 10
+// let s = "1234" //4
+// let s = "11111222223"
+let s = "233";
+let k = 3;
+
+let ki = k;
+let ans = "";
+let i = 0,
+  digit = 0;
+
+let kn = Math.ceil(s.length / k);
+
+if (kn == 1) {
+  return s;
+} else {
+  while (kn > 0) {
+    //taking substring of 3 characters
+    let part = s.slice(i, k);
+
+    //Spliting and adding sum in digit
+    part.split("").forEach((ele) => {
+      digit += Number(ele);
+    });
+
+    ans += digit;
+    i += ki;
+    k += ki;
+    digit = 0;
+
+    kn--;
+
+    if (kn == 0) {
+      s = ans;
+      //string length is equal and less than atual ki (ki = k)
+      if (s.length <= ki) {
+        console.log(ans);
+        break;
+      }
+      //string length still greater than ki (ki = k)
+      // reset i and k for treverse, also reset digit
+      // empty ans [once again]
+      else {
+        kn = Math.ceil(s.length / ki);
+        i = 0;
+        k = ki;
+        digit = 0;
+        ans = "";
+      }
+    }
+  }
+}
