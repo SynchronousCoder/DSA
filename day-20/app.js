@@ -76,7 +76,6 @@
 // }
 // console.log(arr)
 
-
 /**
  *Character Frequency in String
  */
@@ -103,9 +102,7 @@
 //   }
 // }
 
-
 //Logic using above : spliting character on basis of "" and then try to calculate freq of char in string using if-else condition
-
 
 /**
  * NEW APPROACH BY SIR
@@ -122,7 +119,6 @@
 //       console.log(`${i} ${String.fromCharCode(i)} : ${arr[i]}`)
 //   }
 // }
-
 
 /**
  * CHECK IF 2 STRINGS ARE ANAGRAMS
@@ -154,7 +150,6 @@
 // }
 // console.log(analog)
 
-
 /**
  * MAXIMUM NO OF WORDS FOUND IN SENTENCES
  */
@@ -170,32 +165,32 @@
 
 // console.log(max)
 
-
 /**
  * SORT THE WORDS IN A SENTENCE
  */
-2
-"sorting words in a sentence"
-"taj mahal is situated at Agra"
+2;
+("sorting words in a sentence");
+("taj mahal is situated at Agra");
 
-let s = "sorting words in a sentence"
-let arr = s.split(" ")
+let s = "sorting words in a sentence";
+let arr = s.split(" ");
 
-for(let i = 0; i < arr.length; i++){
-  let smallest = arr[i]
-  let sIndex = i
-  console.log("before : ", smallest)
-  for(let j = i + 1; j < arr.length; j++){
-    if(arr[j] < smallest){
-      smallest = arr[j]
-      sIndex = j
+for (let i = 0; i < arr.length; i++) {
+  let smallest = arr[i];
+  let sIndex = i;
+  console.log("before : ", smallest);
+  for (let j = i + 1; j < arr.length; j++) {
+    if (arr[j] < smallest) {
+      smallest = arr[j];
+      sIndex = j;
     }
   }
-  console.log("after : ", smallest)
-  let temp = arr[i]
-  arr[i] = arr[sIndex]
-  arr[sIndex] = temp
+  console.log("after : ", smallest);
+  let temp = arr[i];
+  arr[i] = arr[sIndex];
+  arr[sIndex] = temp;
 }
 
-console.log(arr.join(" "))
+console.log(arr.join(" "));
 
+//NOTE: Q. around string is completed and counting freq can is solved by taking the array and ascii value of char present in string!!

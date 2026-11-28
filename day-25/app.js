@@ -239,52 +239,117 @@
 // let s = "9999999999999999"; // 10
 // let s = "1234" //4
 // let s = "11111222223"
-let s = "233";
-let k = 3;
+// let s = "233";
+// let k = 3;
 
-let ki = k;
-let ans = "";
-let i = 0,
-  digit = 0;
+// let ki = k;
+// let ans = "";
+// let i = 0,
+//   digit = 0;
 
-let kn = Math.ceil(s.length / k);
+// let kn = Math.ceil(s.length / k);
 
-if (kn == 1) {
-  return s;
-} else {
-  while (kn > 0) {
-    //taking substring of 3 characters
-    let part = s.slice(i, k);
+// if (kn == 1) {
+//   return s;
+// } else {
+//   while (kn > 0) {
+//     //taking substring of 3 characters
+//     let part = s.slice(i, k);
 
-    //Spliting and adding sum in digit
-    part.split("").forEach((ele) => {
-      digit += Number(ele);
-    });
+//     //Spliting and adding sum in digit
+//     part.split("").forEach((ele) => {
+//       digit += Number(ele);
+//     });
 
-    ans += digit;
-    i += ki;
-    k += ki;
-    digit = 0;
+//     ans += digit;
+//     i += ki;
+//     k += ki;
+//     digit = 0;
 
-    kn--;
+//     kn--;
 
-    if (kn == 0) {
-      s = ans;
-      //string length is equal and less than atual ki (ki = k)
-      if (s.length <= ki) {
-        console.log(ans);
-        break;
-      }
-      //string length still greater than ki (ki = k)
-      // reset i and k for treverse, also reset digit
-      // empty ans [once again]
-      else {
-        kn = Math.ceil(s.length / ki);
-        i = 0;
-        k = ki;
-        digit = 0;
-        ans = "";
-      }
-    }
-  }
-}
+//     if (kn == 0) {
+//       s = ans;
+//       //string length is equal and less than atual ki (ki = k)
+//       if (s.length <= ki) {
+//         console.log(ans);
+//         break;
+//       }
+//       //string length still greater than ki (ki = k)
+//       // reset i and k for treverse, also reset digit
+//       // empty ans [once again]
+//       else {
+//         kn = Math.ceil(s.length / ki);
+//         i = 0;
+//         k = ki;
+//         digit = 0;
+//         ans = "";
+//       }
+//     }
+//   }
+// }
+
+/**
+ * REMOVE DIGIT FROM NO. TO MAXIMIZE THE RESULT
+ */
+// let number = "133235"
+// let digit = 3
+
+// let index = []
+// let largest = -1
+
+// for(let i = 0; i < number.length; i++){
+//     if(digit == number[i]){
+//         index.push(i)
+//     }
+// }
+
+// for(let i = 0; i < index.length; i++){
+//     let ans = number
+//     let arr = ans.split("")
+
+//     arr.splice(index[i],1)
+//     let num = arr.join("")
+
+//     if(largest < num){
+//         largest = num
+//     }
+// }
+// console.log(largest)
+
+//BASIC SOLUTION
+// let ans = ""
+// let count = 0
+
+// for(let i = 0; i < number.length; i++){
+//     let num = number[i]
+//     if(digit == num && count == 0){
+//         count++
+//     }else{
+//         ans += number[i]
+//     }
+// }
+// console.log(ans)
+
+
+/**
+ * CHECK IF NUMBER HAS EQUAL DIGIT COUNT AND DIGIT VALUE
+ */
+// let num = "1210";
+
+// let myAns = "";
+
+// for (let i = 0; i < num.length; i++) {
+//   let number = i;
+//   let occ = num[i];
+
+//   while (occ > 0) {
+//     myAns += number;
+//     occ--;
+//   }
+// }
+// console.log(
+//   myAns.split("").sort().join("") == num.split("").sort().join("")
+//     ? true
+//     : false,
+// );
