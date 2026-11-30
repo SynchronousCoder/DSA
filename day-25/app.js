@@ -346,10 +346,90 @@
 //   while (occ > 0) {
 //     myAns += number;
 //     occ--;
-//   }
+//   }c
 // }
 // console.log(
 //   myAns.split("").sort().join("") == num.split("").sort().join("")
 //     ? true
 //     : false,
 // );
+
+
+/**
+ * CHECK FOR ASTRIK
+ */
+// let s = "l|*e*et|**o|*de|"
+
+// let pair = 0
+// let count = 0
+
+// for(let i = 0; i < s.length; i++){
+//     if(s[i] == '|'){
+//         pair++
+//     }
+//     else if(pair % 2 == 0){
+//         if(s[i] == '*'){
+//             count++
+//         }
+//     }
+// }
+// console.log(count)
+
+
+/**
+ * LARGEST 3 SAME DIGIT INTEGER IN STRING
+ */
+// let num = "1221000"
+
+// let prev = -1
+// let current = -1
+// let check = 0
+// let largest = -1
+
+// for(let i = 0; i < num.length; i++){
+//     if(num[i] == num[i+1]){
+//         prev = i-1
+//         current = i+1
+//         check ++
+//     }else{
+//         check = 0
+//     }
+
+//     if(check == 2){
+//         let part = num.slice(prev, current+1)
+//         if(largest < Number(part)){
+//             largest = part
+//         }
+//        prev = -1, current = -1
+//     }
+// }
+// console.log(largest)
+
+
+/**
+ * Rearrange Characters to make target string
+ */
+let s = "ilovecodingonleetcode"
+let target = "code"
+
+let tArr = []
+let sArr = []
+let arr = s.split("") 
+
+for(let i = 0; i < target.length; i++){
+    // let ascii = target[i].charCodeAt()
+    // tArr.push(ascii)
+    tArr.push(s[i])
+}
+let sort = tArr.sort((a, b) => a - b)
+console.log(sort)
+for(let i = 0; i < arr.length; i++){
+    let ascii = s[i].charCodeAt()
+    // if(ascii >= sort[0] && ascii <= sort[target.length-1]){
+    //     sArr.push(s[i])
+    // }
+    for(let j = 0; j < sort.length; j++){
+
+    }
+}
+console.log(sArr)
