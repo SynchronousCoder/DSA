@@ -331,7 +331,6 @@
 // }
 // console.log(ans)
 
-
 /**
  * CHECK IF NUMBER HAS EQUAL DIGIT COUNT AND DIGIT VALUE
  */
@@ -354,7 +353,6 @@
 //     : false,
 // );
 
-
 /**
  * CHECK FOR ASTRIK
  */
@@ -374,7 +372,6 @@
 //     }
 // }
 // console.log(count)
-
 
 /**
  * LARGEST 3 SAME DIGIT INTEGER IN STRING
@@ -405,31 +402,51 @@
 // }
 // console.log(largest)
 
-
 /**
  * Rearrange Characters to make target string
  */
-let s = "ilovecodingonleetcode"
-let target = "code"
+// let s = "ilovecodingonleetcode";
+// let target = "code";
+// let s = "abbaccaddaeea"
+// let target = "aaaaa"
+let s = "abc";
+let target = "abcd";
 
-let tArr = []
-let sArr = []
-let arr = s.split("") 
+let curr = target.split("").sort();
+let arr = Array(26).fill(0);
 
-for(let i = 0; i < target.length; i++){
-    // let ascii = target[i].charCodeAt()
-    // tArr.push(ascii)
-    tArr.push(s[i])
+let z = 0;
+let min = Infinity;
+let ans = "";
+
+for (let i = 0; i < s.length; i++) {
+  let ascii = s[i].charCodeAt();
+  arr[ascii - 97] += 1;
 }
-let sort = tArr.sort((a, b) => a - b)
-console.log(sort)
-for(let i = 0; i < arr.length; i++){
-    let ascii = s[i].charCodeAt()
-    // if(ascii >= sort[0] && ascii <= sort[target.length-1]){
-    //     sArr.push(s[i])
-    // }
-    for(let j = 0; j < sort.length; j++){
 
+for (let i = 0; i < arr.length; i++) {
+  let letter = String.fromCharCode(i + 97);
+  if (arr[i] > 0) {
+    if (letter == curr[z]) {
+      console.log(letter, curr[z]);
+      ans += arr[i];
+      z++;
+      if (min > arr[i]) {
+        min = arr[i];
+      }
+      // console.log(letter, arr[i])
+    } else {
+      console.log("other", letter);
     }
+  }
 }
-console.log(sArr)
+
+if (s.length < target.length) {
+  console.log(0);
+} else {
+  if (ans.length > 1) {
+    console.log(min);
+  } else {
+    console.log(ans / target.length);
+  }
+}
